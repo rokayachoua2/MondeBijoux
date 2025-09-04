@@ -1,0 +1,68 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block body %}
+<h2>Liste des catégories</h2>
+
+<table border="1" cellpadding="10" cellspacing="0" 
+       style="width: 100%; border-collapse: collapse; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+    <thead style="background-color: #f0f0f0;">
+        <tr>
+            <th style="text-align:left;">Nom</th>
+            <th style="text-align:left;">Description</th>
+            <th style="text-align:center;">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for category in categories %}
+        <tr>
+            <td>{{ category.name }}</td>
+            <td>{{ category.description }}</td>
+            <td style="text-align:center;">
+                <a href="{{ path('app_category_edit', {id: category.id}) }}" 
+                   style="background-color: #27da54; color: white; padding: 6px 12px; border-radius: 4px; text-decoration: none; margin-right: 5px;">
+                    Modifier
+                </a>
+                <form action="{{ path('app_category_delete', {'id': category.id}) }}" method="POST" 
+                      style="display: inline;" 
+                      onsubmit="return confirm('Voulez-vous vraiment supprimer cette catégorie ?');">
+                    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ category.id) }}">
+                    <button type="submit" 
+                            style="background-color: #dc3545; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer;">
+                         Supprimer
+                    </button>
+                </form>
+            </td>
+        </tr>
+    {% else %}
+        <tr>
+            <td colspan="3" style="text-align: center; padding:15px;">Aucune catégorie trouvée.</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+
+<a href="{{ path('app_category_new') }}" 
+   style="display: inline-block; margin-top: 15px; background-color: #101317; color: white; padding: 10px 15px; border-radius: 5px; text-decoration: none;">
+     Ajouter une catégorie
+</a>
+
+{# Pagination #}
+{% if totalPages > 1 %}
+<div style="margin-top: 20px; text-align: center;">
+    {% for i in 1..totalPages %}
+        {% if i == currentPage %}
+            <span style="padding: 6px 12px; background-color: #1a2a1e; color: white; border-radius: 4px;">
+                {{ i }}
+            </span>
+        {% else %}
+            <a href="{{ path('app_category_list') }}?page={{ i }}" 
+               style="padding: 6px 12px; background-color: #e2e6e8; color: black; border-radius: 4px; text-decoration: none; margin: 0 3px;">
+               {{ i }}
+            </a>
+        {% endif %}
+    {% endfor %}
+</div>
+{% endif %}
+{% endblock %}

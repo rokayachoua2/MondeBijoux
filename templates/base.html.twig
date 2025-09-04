@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Mini Stock Dashboard{% endblock %}</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            display: flex;
+            background-color: #f2f2f2;
+        }
+        header {
+            width: 100%;
+            background-color: #353b44;
+            color: white;
+            padding: 1rem 2rem;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+        nav {
+            width: 200px;
+            background-color: #e2e6e8;
+            padding-top: 4rem;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+        }
+        nav a {
+            display: block;
+            padding: 1rem 1.5rem;
+            color: #2c343d;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        nav a:hover {
+            background-color: #d5d8da;
+        }
+        main {
+            margin-left: 200px;
+            padding: 6rem 2rem 2rem 2rem;
+            width: 100%;
+            color: #0e0f16;
+            background-color: white;
+            min-height: 100vh;
+        }
+        h1 {
+            margin: 0;
+            font-size: 1.5rem;
+        }
+        h2 {
+            color: #101317;
+        }
+        header div {
+    display: flex;
+    align-items: center;
+    gap: 8px; /* espace entre email et bouton */
+    margin-right: 20px; /* distance men tarf lisar */
+}
+
+    </style>
+</head>
+<body>
+    <header style="display:flex; justify-content:space-between; align-items:center;">
+    <h1>Mini Stock Dashboard</h1>
+    <div>
+        {% if app.user %}
+            <a href="{{ path('app_logout') }}" 
+               style="background-color:#dc3545; color:white; padding:6px 12px; border-radius:4px; text-decoration:none;">
+               se deconnecter
+            </a>
+        {% endif %}
+    </div>
+</header>
+
+
+   <nav>
+    <a href="{{ path('app_dashboard') }}">Dashboard</a>
+    <a href="{{ path('app_product_list') }}">Products</a>
+    <a href="{{ path('app_category_list') }}">Catégories</a> 
+</nav>
+
+
+
+    <main>
+        {% block body %}{% endblock %}
+    </main>
+</body>
+</html>

@@ -1,0 +1,72 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Liste des produits{% endblock %}
+
+{% block body %}
+<h2>Liste des produits</h2>
+
+<table border="1" cellpadding="10" cellspacing="0" style="width: 100%; border-collapse: collapse;">
+    <thead style="background-color: #f0f0f0;">
+        <tr>
+            <th>Nom</th>
+            <th>Catégorie</th> {# nouvelle colonne #}
+            <th>Prix</th>
+            <th>Quantité</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for product in products %}
+        <tr>
+            <td>{{ product.name }}</td>
+            <td>{{ product.category ? product.category.name : 'Non assignée' }}</td> {# affiche la catégorie #}
+            <td>{{ product.price }} MAD</td>
+            <td>{{ product.quantity }}</td>
+            <td>
+                <a href="{{ path('app_product_edit', {'id': product.id}) }}" 
+                   style="background-color: #27da54ff; color: white; padding: 6px 12px; border-radius: 4px; text-decoration: none; margin-right: 5px;">
+                   Modifier
+                </a>
+
+                <form action="{{ path('app_product_delete', {'id': product.id}) }}" method="POST" 
+                      style="display: inline;" 
+                      onsubmit="return confirm('Voulez-vous vraiment supprimer ce produit ?');">
+                    <button type="submit" 
+                            style="background-color: #dc3545; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer;">
+                         Supprimer
+                    </button>
+                </form>
+            </td>
+        </tr>
+    {% else %}
+        <tr>
+            <td colspan="5" style="text-align: center;">Aucun produit trouvé.</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+
+
+<a href="{{ path('app_product_new') }}" 
+   style="display: inline-block; margin-top: 15px; background-color: #101317; color: white; padding: 10px 15px; border-radius: 5px; text-decoration: none;">
+     Ajouter un produit
+</a>
+
+{# ✅ Pagination corrigée #}
+{% if products.pageCount > 1 %}
+<div style="margin-top: 20px; text-align: center;">
+    {% for i in 1..products.pageCount %}
+        {% if i == products.currentPageNumber %}
+            <span style="padding: 6px 12px; background-color: #1a2a1eff; color: white; border-radius: 4px;">
+                {{ i }}
+            </span>
+        {% else %}
+            <a href="{{ path('app_product_list', {'page': i}) }}" 
+               style="padding: 6px 12px; background-color: #e2e6e8; color: black; border-radius: 4px; text-decoration: none; margin: 0 3px;">
+               {{ i }}
+            </a>
+        {% endif %}
+    {% endfor %}
+</div>
+{% endif %}
+{% endblock %}
