@@ -9,7 +9,7 @@
     <thead style="background-color: #f0f0f0;">
         <tr>
             <th>Nom</th>
-            <th>Catégorie</th> {# nouvelle colonne #}
+            <th>Catégorie</th> 
             <th>Prix</th>
             <th>Quantité</th>
             <th>Actions</th>
@@ -52,7 +52,7 @@
      Ajouter un produit
 </a>
 
-{# ✅ Pagination corrigée #}
+
 {% if products.pageCount > 1 %}
 <div style="margin-top: 20px; text-align: center;">
     {% for i in 1..products.pageCount %}
